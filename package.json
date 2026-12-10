@@ -1,0 +1,16 @@
+{
+  "name": "flag-globe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive 3D globe with every country painted in its own flag, with English/Dutch Wikipedia links.",
+  "scripts": {
+    "build-data": "node tools/build.mjs"
+  },
+  "devDependencies": {
+    "d3-geo": "^3.1.1",
+    "flag-icons": "^7.5.0",
+    "i18n-iso-countries": "^7.14.0",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  }
+}
