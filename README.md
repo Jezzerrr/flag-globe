@@ -9,16 +9,15 @@ Een interactieve 3D-wereldbol waarop elk land is beschilderd met zijn eigen vlag
 
 ## Lokaal draaien
 
-De pagina laadt data- en scriptbestanden. Browsers staan dat niet toe als je `index.html` direct opent
-(`file://`), dus start een eenvoudige webserver in deze map:
+**Windows:** dubbelklik op `start.bat`. Er opent een venster en je browser toont de wereldbol.
+Laat dat venster open zolang je hem gebruikt; sluit het om te stoppen.
+Je kunt `start.bat` ook naar je bureaublad kopiëren. Het vindt de map dan zelf terug in
+`%USERPROFILE%\Projects\flag-globe`.
 
-```bash
-python -m http.server 8000
-```
+**Andere systemen:** `python serve.py` (of `python -m http.server 8000` en dan <http://localhost:8000>).
 
-Open daarna <http://localhost:8000> in je browser. Stoppen doe je met `Ctrl+C`.
-
-Geen Python? Gebruik dan `npx http-server -p 8000` (Node.js) of de extensie *Live Server* in VS Code.
+Direct `index.html` openen werkt niet: browsers laden geen data- en scriptbestanden via `file://`.
+`serve.py` start daarom een kleine webserver die alleen op je eigen computer bereikbaar is.
 
 ## Op een website zetten
 
@@ -34,6 +33,7 @@ Er is geen backend nodig. Dat werkt bijvoorbeeld als *Static Site* op Render of 
 | `data/world.json` | Landsgrenzen, namen (EN/NL), Wikipedia-titels, hoofdstad, inwoners, intro's |
 | `data/flags.json` | De vlaggen als SVG |
 | `lib/` | three.js r170, OrbitControls, fat lines en earcut (ongewijzigd, alleen importpaden aangepast) |
+| `start.bat`, `serve.py` | Starten met een dubbelklik (Windows) |
 | `tools/build.mjs` | Bouwt `data/` opnieuw op uit de bronpakketten en `tools/meta.json` |
 | `tools/meta.json` | Momentopname (december 2026) van Wikidata/Wikipedia: artikeltitels, hoofdsteden, inwoners, intro's |
 
